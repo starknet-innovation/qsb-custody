@@ -1,0 +1,38 @@
+{
+  "name": "@starknet-innovation/qsb-custody",
+  "version": "0.1.0-rc.1",
+  "description": "Optional PQB software and Ledger custody adapters for the QSB SDK",
+  "license": "MIT",
+  "type": "module",
+  "repository": "github:starknet-innovation/qsb-custody",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && QSB_NETWORK=mainnet node --experimental-test-module-mocks --test test/*.test.mjs",
+    "prepack": "npm run build",
+    "test:ledger": "npm run build && QSB_NETWORK=mainnet node --import tsx --experimental-test-module-mocks --test test/ledger.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "2.4.0",
+    "@scure/base": "2.4.0",
+    "@scure/btc-signer": "2.4.1",
+    "@starknet-innovation/qsb-sdk": "https://github.com/starknet-innovation/qsb-app/releases/download/sdk-v0.1.0-rc.1/starknet-innovation-qsb-sdk-0.1.0-rc.1.tgz"
+  },
+  "devDependencies": {
+    "@starknetfoundation/krusty-kms-wasm": "4.2.0",
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "5.9.3"
+  }
+}
